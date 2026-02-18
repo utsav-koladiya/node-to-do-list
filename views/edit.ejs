@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Task</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Edit Task</h2>
+
+  <form action="/update/<%= task.id %>" method="POST">
+    <input type="text" name="task" value="<%= task.text %>" required>
+    <button>Update</button>
+  </form>
+
+  <br>
+  <a href="/">Back</a>
+</div>
+
+</body>
+</html>

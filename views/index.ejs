@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To Do List</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>To Do List</h1>
+
+  <form action="/add" method="POST">
+    <input type="text" name="task" required>
+    <button>Add</button>
+  </form>
+
+  <h3>Task List</h3>
+
+  <% tasks.forEach(task => { %>
+    <div class="task">
+      <a href="/toggle/<%= task.id %>">
+        <input type="checkbox" <%= task.completed ? "checked" : "" %>>
+      </a>
+
+      <span class="<%= task.completed ? 'done' : '' %>">
+        <%= task.text %>
+      </span>
+
+      <div>
+        <a href="/delete/<%= task.id %>" class="delete">Delete</a>
+        <a href="/edit/<%= task.id %>" class="edit">Edit</a>
+      </div>
+    </div>
+  <% }) %>
+
+  <hr>
+  <p>Completed: <%= completed %> | Uncompleted: <%= uncompleted %></p>
+
+</div>
+
+</body>
+</html>
